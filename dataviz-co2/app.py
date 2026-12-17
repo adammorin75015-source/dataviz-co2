@@ -37,6 +37,9 @@ html, body, .stMarkdown, p, label {{ font-family: 'Inter', -apple-system, sans-s
 .note {{ font-size: .85rem; color: {INK_MUTED}; border-top: 1px solid {BORDER}; padding-top: .8rem; margin-top: 3rem; }}
 .tag {{ display: inline-block; font-size: .72rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; padding: .1rem .5rem; border: 1px solid {ACCENT_2}; color: {ACCENT_2}; margin-bottom: .3rem; }}
 [data-testid="stPlotlyChart"] {{ border-top: 1px solid {INK}; padding-top: .6rem; }}
+/* Le trait + la marge font dépasser chaque graphique de son conteneur, qui devient une zone de défilement
+   et capture la molette : on laisse déborder pour que la page défile normalement. */
+[data-testid="stElementContainer"]:has([data-testid="stPlotlyChart"]) {{ overflow: visible !important; }}
 </style>""", unsafe_allow_html=True)
 
 pio.templates["identite"] = go.layout.Template(layout=dict(
